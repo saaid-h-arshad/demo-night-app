@@ -1,20 +1,31 @@
 "use client";
 
 import { type Event } from "@prisma/client";
-import { CalendarIcon, PlusIcon, Presentation, Users } from "lucide-react";
+import {
+  CalendarIcon,
+  EyeIcon,
+  PlusIcon,
+  Presentation,
+  Users,
+} from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+
 
 import { getBrandingClient } from "~/lib/branding";
 import { type EventConfig } from "~/lib/types/eventConfig";
 import { cn } from "~/lib/utils";
 import { api } from "~/trpc/react";
 
+
+
 import { UpsertEventModal } from "./components/UpsertEventModal";
 import Logos from "~/components/Logos";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardTitle } from "~/components/ui/card";
+
 
 function getDaysAgo(date: Date): string {
   const now = new Date();
@@ -72,10 +83,16 @@ export default function AdminHomePage() {
       <div className="container mx-auto p-8">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-2xl font-bold">Events</h2>
-          <Button onClick={() => showUpsertEventModal()}>
-            <PlusIcon className="mr-2 h-4 w-4" />
-            Create Event
-          </Button>
+          <div className="flex gap-x-2">
+            <Button onClick={() => router.push("/admin/chapters")}>
+              <EyeIcon className="mr-2 h-4 w-4" />
+              View Chapters
+            </Button>
+              <Button onClick={() => showUpsertEventModal()}>
+              <PlusIcon className="mr-2 h-4 w-4" />
+              Create Event
+            </Button>
+          </div>
         </div>
         <div className="flex flex-col gap-4">
           {isLoading ? (
